@@ -19,7 +19,7 @@ export class GitHub {
       const manifest=data?JSON.parse(data):{version:1,solutions:[]};
       const p=plan(manifest,raw); if(!p) return 'Skipped older submission';
       const oldCode=await this.read(p.solution.path,head);
-      if(oldCode===p.solution.code && p.previous?.path===p.solution.path) return 'Identical solution; no commit needed';
+      if(oldCode===p.solution.code && p.previous?.path===p.solution.path && p.previous.submissionId===p.solution.submissionId) return 'Identical submission; no commit needed';
       // Refuse to overwrite files not owned by our ledger.
       if(oldCode!==null && p.previous?.path!==p.solution.path) throw new Error('Untracked solution file exists; review before overwrite');
       const tree=[{path:p.solution.path,mode:'100644',type:'blob',content:p.solution.code},{path:'.leetcode/solutions.json',mode:'100644',type:'blob',content:JSON.stringify({version:1,solutions:p.solutions},null,2)+'\n'},{path:'README.md',mode:'100644',type:'blob',content:renderReadme(readme,p.solutions)}];

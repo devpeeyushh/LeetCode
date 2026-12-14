@@ -59,6 +59,15 @@ test('concurrent GitHub commit is rebased without force or loss',async()=>{
   await new GitHub('fixture-token',server.fetch).sync(submission);
   assert.equal(server.committed,1);assert.equal(server.files['concurrent.txt'],'preserved');
 });
+test('newer identical code records its ID and prevents an older changed import from replacing it',async()=>{
+  const server=new FakeGitHub(),client=new GitHub('fixture-token',server.fetch);
+  await client.sync(submission);
+  await client.sync({...submission,submissionId:'300'});
+  await client.sync({...submission,submissionId:'200',code:'// stale fixture\n'});
+  assert.equal(server.files[normalize(submission).path],submission.code);
+  assert.equal(JSON.parse(server.files['.leetcode/solutions.json']).solutions[0].submissionId,'300');
+  assert.equal(server.committed,2);
+});
 test('failed upload does not expose a partial portfolio update',async()=>{
   const server=new FakeGitHub();server.fail=true;
   await assert.rejects(new GitHub('fixture-token',server.fetch).sync(submission),/503/);

@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>LeetCode Portfolio Sync</title>
+<style>body{font:15px system-ui;max-width:640px;min-width:360px;padding:24px;margin:auto;color:#172033}input,button{font:inherit;padding:8px;margin:5px 0}input[type=password]{width:95%}button{cursor:pointer}pre{white-space:pre-wrap;background:#f1f5f9;padding:12px}small{display:block;line-height:1.5}</style>
+<h1>LeetCode Portfolio Sync</h1><p>Destination: <a href="https://github.com/devpeeyushh/LeetCode" target="_blank" rel="noreferrer">devpeeyushh/LeetCode</a></p>
+<small>Create a fine-grained GitHub token for <b>only this repository</b> with <b>Contents: Read and write</b>. Paste it here, never into chat. The token stays in this extension's local storage and is sent only to api.github.com. Local storage is not an encrypted vault; keep your browser profile secure.</small>
+<label for="token">GitHub token</label><input id="token" type="password" autocomplete="off" placeholder="Leave blank to keep the existing token">
+<button id="save">Save and check access</button> <button id="retry">Retry queued uploads</button> <button id="forget">Forget token</button>
+<h2>Authorised history import</h2><p>Import your own submission export in the documented JSON format. This does not crawl LeetCode or retrieve session cookies.</p><input id="import" type="file" accept="application/json,.json">
+<pre id="status" role="status">Loading…</pre><script type="module" src="options.js"></script></html>
